@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NGG3TMNVXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-NGG3TMNVXV');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Group Generator Pro - Chia Nhóm Ngẫu Nhiên & Quản Lý Lớp Học | phongdang.io.vn</title>
+  <meta name="description" content="Công cụ chia nhóm ngẫu nhiên trực tuyến chuyên nghiệp cho giảng viên và học sinh: cân bằng số lượng, ghim cố định thành viên, kéo thả linh hoạt, xuất Excel và trình chiếu máy chiếu." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Google Fonts CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main Design System Stylesheet -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastIcon">✅</span>
+    <span id="toastMsg">Thông báo thành công!</span>
+  </div>
+
+  <!-- Header / Topbar -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="https://phongdang.io.vn" class="brand-link">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title" data-i18n="brandTitle">Group Generator Pro</span>
+          <span class="brand-sub" data-i18n="brandSub">Chia nhóm ngẫu nhiên & Quản lý lớp học</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button id="btn-presentation-top" class="btn-theme btn-pres-nav" title="Chế độ trình chiếu máy chiếu (F)" data-i18n-title="fullscreenBtnTitle">
+          <span>📺</span>
+          <span data-i18n="btnPresentation">Trình Chiếu</span>
+        </button>
+        <button id="sound-toggle" class="btn-theme btn-icon-only" title="Bật / Tắt âm thanh" data-i18n-title="soundBtnTitle">
+          <span>🔊</span>
+        </button>
+        <button id="lang-toggle" class="btn-theme" title="Chuyển sang Tiếng Anh (EN)" data-i18n-title="langBtnTitle">
+          <span>🌐</span>
+          <span id="lang-label">VI</span>
+        </button>
+        <button id="theme-toggle" class="btn-theme" title="Chuyển chế độ Sáng / Tối" data-i18n-title="themeBtnTitle">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label" data-i18n="themeLight">Sáng</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="main-wrapper">
+    <div class="container">
+
+      <!-- 2-Column Workspace Grid -->
+      <div class="workspace-grid">
+
+        <!-- Left Sidebar: Controls & Inputs -->
+        <aside class="sidebar-panel">
+          
+          <div class="card">
+            <div class="card-header">
+              <span class="heading-md flex items-center gap-2">
+                <span>👥</span> <span data-i18n="panelInputTitle">Danh Sách Lớp</span>
+              </span>
+              <span id="member-count-badge" class="badge badge-primary">0 thành viên</span>
+            </div>
+
+            <div class="card-body">
+              <!-- Textarea Input -->
+              <div class="form-group mb-2">
+                <textarea id="input-names" class="form-textarea" rows="8" 
+                          placeholder="Nhập danh sách thành viên, mỗi dòng 1 người..." 
+                          data-i18n-placeholder="inputPlaceholder"></textarea>
+                
+                <div class="textarea-actions">
+                  <button id="btn-sample" type="button" class="btn-mini" title="Tải danh sách mẫu">
+                    <span>🎲</span><span data-i18n="btnSample">Mẫu</span>
+                  </button>
+                  <button id="btn-dedup" type="button" class="btn-mini" title="Loại bỏ dòng trùng và khoảng trắng">
+                    <span>✂️</span><span data-i18n="btnDedup">Lọc trùng</span>
+                  </button>
+                  <button id="btn-format" type="button" class="btn-mini" title="Viết hoa chữ cái đầu">
+                    <span>🔤</span><span data-i18n="btnFormat">Chuẩn hóa</span>
+                  </button>
+                  <button id="btn-clear" type="button" class="btn-mini" title="Xóa toàn bộ danh sách">
+                    <span>🧹</span><span data-i18n="btnClear">Xóa</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Grouping Mode Selector -->
+              <div class="form-group mb-2">
+                <div class="type-pills">
+                  <button type="button" class="type-pill active" data-mode="by_groups">
+                    <span>👥</span><span data-i18n="modeByGroups">Theo số nhóm</span>
+                  </button>
+                  <button type="button" class="type-pill" data-mode="by_size">
+                    <span>👤</span><span data-i18n="modeBySize">Số người/nhóm</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Stepper Control -->
+              <div class="form-group mb-2">
+                <div class="label-title">
+                  <span id="stepper-label" data-i18n="lblNumGroups">Số lượng nhóm</span>
+                  <span id="stepper-hint" class="hint-text" data-i18n="groupCountHint">2 - 50 nhóm</span>
+                </div>
+                <div class="stepper-control">
+                  <button id="stepper-minus" type="button" class="btn-stepper" aria-label="Giảm">−</button>
+                  <input id="stepper-input" type="number" min="2" max="50" value="4" class="stepper-input" />
+                  <button id="stepper-plus" type="button" class="btn-stepper" aria-label="Tăng">+</button>
+                </div>
+                <span id="est-distribution" class="hint-text" style="display:block; margin-top:0.35rem; color:var(--accent-indigo); font-weight:600; font-size:0.8rem;"></span>
+              </div>
+
+              <!-- Collapsible Advanced Options -->
+              <details class="options-details">
+                <summary class="options-summary">
+                  <span>⚙️</span>
+                  <span data-i18n="optSectionTitle">Tùy chọn nâng cao</span>
+                  <span class="summary-arrow">▾</span>
+                </summary>
+                
+                <div class="options-content">
+                  <label class="checkbox-label">
+                    <input id="check-preserve-pinned" type="checkbox" checked />
+                    <span data-i18n="optPreservePinned">Giữ nguyên vị trí các thành viên đã ghim</span>
+                  </label>
+
+                  <label class="checkbox-label">
+                    <input id="check-auto-roles" type="checkbox" />
+                    <span data-i18n="optAutoRoles">Tự động chỉ định Trưởng nhóm & Thư ký</span>
+                  </label>
+                </div>
+              </details>
+
+              <!-- Primary Action Button -->
+              <button id="btn-generate" type="button" class="btn-generate">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 3 21 3 21 8"></polyline>
+                  <line x1="4" y1="20" x2="21" y2="3"></line>
+                  <polyline points="21 16 21 21 16 21"></polyline>
+                  <line x1="15" y1="15" x2="21" y2="21"></line>
+                  <line x1="4" y1="4" x2="9" y2="9"></line>
+                </svg>
+                <span data-i18n="btnGenerate">CHIA NHÓM NGAY</span>
+              </button>
+
+              <div class="actions-grid">
+                <button id="btn-reshuffle" type="button" class="btn btn-secondary">
+                  <span>🎲</span><span data-i18n="btnReshuffle">Chia Lại</span>
+                </button>
+                <button id="btn-reset" type="button" class="btn btn-secondary">
+                  <span>🔄</span><span data-i18n="btnReset">Làm Mới</span>
+                </button>
+              </div>
+
+              <!-- Compact Export Toolbar -->
+              <div class="export-bar">
+                <button id="btn-export-excel" type="button" class="btn-export-mini" title="Xuất file Excel (.xlsx)">
+                  <span>📊</span><span>Excel</span>
+                </button>
+                <button id="btn-export-csv" type="button" class="btn-export-mini" title="Xuất file CSV">
+                  <span>📄</span><span>CSV</span>
+                </button>
+                <button id="btn-copy" type="button" class="btn-export-mini" title="Sao chép danh sách">
+                  <span>📋</span><span>Copy</span>
+                </button>
+                <button id="btn-print" type="button" class="btn-export-mini" title="In danh sách">
+                  <span>🖨️</span><span>In</span>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- Right Column: Generated Groups Board -->
+        <section class="card board-panel">
+          
+          <div class="board-toolbar">
+            <div>
+              <span class="heading-md" data-i18n="boardTitle">Kết Quả Phân Nhóm</span>
+              <span id="board-summary" class="hint-text">0 nhóm • 0 thành viên</span>
+            </div>
+
+            <div class="search-input-wrap">
+              <span class="search-icon">🔍</span>
+              <input id="search-member" type="text" class="search-input" 
+                     placeholder="Tìm kiếm thành viên..." 
+                     data-i18n-placeholder="searchPlaceholder" />
+            </div>
+
+            <div class="board-actions">
+              <button id="btn-assign-roles" type="button" class="btn btn-secondary btn-sm" title="Gán ngẫu nhiên Trưởng nhóm & Thư ký">
+                <span>👑</span><span data-i18n="btnAssignRoles">Gán vai trò</span>
+              </button>
+              <button id="btn-unpin-all" type="button" class="btn btn-secondary btn-sm" title="Bỏ ghim tất cả thành viên">
+                <span>🔓</span><span data-i18n="btnUnpinAll">Bỏ ghim hết</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Unassigned Members Shelf (Prominent Top Banner) -->
+          <div id="unassigned-section" class="unassigned-shelf" style="display:none;" data-group-id="unassigned">
+            <div class="unassigned-shelf-header">
+              <div class="flex items-center gap-2">
+                <span class="unassigned-badge-icon">⚠️</span>
+                <span class="unassigned-shelf-title">
+                  <strong data-i18n="unassignedTitle">Chưa Xếp Chỗ</strong>: <span id="unassigned-count">0</span> <span data-i18n="memberCountBadge">thành viên</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-distribute-unassigned" type="button" class="btn btn-primary btn-sm" title="Tự động xếp đều tất cả các bạn này vào các nhóm">
+                  <span>⚡</span><span data-i18n="btnDistributeUnassigned">Xếp đều vào nhóm</span>
+                </button>
+              </div>
+            </div>
+            <div id="unassigned-list" class="unassigned-shelf-list" data-group-id="unassigned"></div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="board-empty" class="board-empty">
+            <div class="empty-icon-wrap">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="heading-md mb-1" data-i18n="emptyTitle">Sẵn sàng để chia nhóm?</h3>
+            <p class="text-muted" style="max-width: 420px; margin-bottom: 1.5rem;" data-i18n="emptyDesc">
+              Nhập danh sách học sinh bên trái hoặc chọn Dữ liệu mẫu, sau đó bấm “Chia nhóm ngay”.
+            </p>
+          </div>
+
+          <!-- Groups Grid -->
+          <div id="groups-grid" class="groups-grid" style="display:none;"></div>
+
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Presentation Mode Fullscreen Overlay -->
+  <div id="presentation-overlay" class="presentation-overlay">
+    <div class="presentation-header">
+      <div>
+        <h2 class="presentation-title" data-i18n="presTitle">KẾT QUẢ CHIA NHÓM LỚP HỌC</h2>
+        <span class="hint-text">PhongDang UI • Classroom Presentation Engine</span>
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-pres-reshuffle" type="button" class="btn btn-primary">
+          <span>🎲</span><span data-i18n="presReshuffle">Chia lại (Space)</span>
+        </button>
+        <button id="btn-pres-exit" type="button" class="btn btn-secondary">
+          <span>✕</span><span data-i18n="presExit">Thoát (Esc)</span>
+        </button>
+      </div>
+    </div>
+    <div id="pres-groups-grid" class="presentation-groups-grid"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        © 2026 <strong>Group Generator Pro</strong> • <span data-i18n="footerCopy">Một công cụ thuộc hệ sinh thái</span> <a href="https://phongdang.io.vn" target="_blank" class="footer-domain">Phong Đặng</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://phongdang.io.vn" target="_blank" class="footer-link" data-i18n="footerHome">🌐 phongdang.io.vn</a>
+        <a href="https://github.com/dqphong0302" target="_blank" class="footer-link" data-i18n="footerGitHub">💻 GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- External SheetJS for client-side Excel export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <!-- Application Modules -->
+  <script src="./js/i18n.js"></script>
+  <script src="./js/sound.js"></script>
+  <script src="./js/presets.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/export.js"></script>
+  <script src="./js/presentation.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

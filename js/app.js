@@ -884,7 +884,7 @@
       langToggle.addEventListener('click', () => {
         if (window.i18n) {
           i18n.toggle();
-          ThemeManager.updateButtonUI(localStorage.getItem('pd_group_theme') || 'dark');
+          ThemeManager.updateButtonUI(localStorage.getItem('pd_theme') || 'dark');
           updateModeUI();
           updateInputCounters();
           renderGroups();

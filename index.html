@@ -25,10 +25,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Main Design System Stylesheet -->
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./vendor/pdui/pdui.css">
+  <link rel="stylesheet" href="./css/style.css?v=20260822-security1">
 </head>
 
-<body>
+<body data-pdui-profile="tool">
+  <a class="pd-skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
 
   <!-- Toast Notification Container -->
   <div id="toast" class="toast" role="status" aria-live="polite">
@@ -37,10 +39,10 @@
   </div>
 
   <!-- Header / Topbar -->
-  <header class="header">
-    <div class="container header-inner">
-      <a href="https://phongdang.io.vn" class="brand-link">
-        <div class="brand-icon">
+  <header class="header pd-header">
+    <div class="container header-inner pd-container pd-header__inner">
+      <a href="https://phongdang.io.vn" class="brand-link pd-brand">
+        <div class="brand-icon pd-brand__icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
             <circle cx="9" cy="7" r="4"></circle>
@@ -49,12 +51,12 @@
           </svg>
         </div>
         <div>
-          <span class="brand-title" data-i18n="brandTitle">Group Generator Pro</span>
-          <span class="brand-sub" data-i18n="brandSub">Chia nhóm ngẫu nhiên & Quản lý lớp học</span>
+          <span class="brand-title pd-brand__title" data-i18n="brandTitle">Group Generator Pro</span>
+          <span class="brand-sub pd-brand__subtitle" data-i18n="brandSub">Chia nhóm ngẫu nhiên & Quản lý lớp học</span>
         </div>
       </a>
 
-      <div class="header-actions">
+      <div class="header-actions pd-header__actions">
         <button id="btn-presentation-top" class="btn-theme btn-pres-nav" title="Chế độ trình chiếu máy chiếu (F)" data-i18n-title="fullscreenBtnTitle">
           <span>📺</span>
           <span data-i18n="btnPresentation">Trình Chiếu</span>
@@ -75,7 +77,8 @@
   </header>
 
   <!-- Main Content Area -->
-  <main class="main-wrapper">
+  <main id="main-content" class="main-wrapper pd-main">
+    <h1 class="pd-sr-only">Group Generator Pro</h1>
     <div class="container">
 
       <!-- 2-Column Workspace Grid -->
@@ -95,7 +98,7 @@
             <div class="card-body">
               <!-- Textarea Input -->
               <div class="form-group mb-2">
-                <textarea id="input-names" class="form-textarea" rows="8" 
+                <textarea id="input-names" class="form-textarea" rows="8" maxlength="65535"
                           placeholder="Nhập danh sách thành viên, mỗi dòng 1 người..." 
                           data-i18n-placeholder="inputPlaceholder"></textarea>
                 
@@ -294,20 +297,22 @@
   </div>
 
   <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
+  <footer class="footer pd-footer">
+    <div class="container footer-inner pd-container pd-footer__inner">
       <div class="footer-copy">
-        © 2026 <strong>Group Generator Pro</strong> • <span data-i18n="footerCopy">Một công cụ thuộc hệ sinh thái</span> <a href="https://phongdang.io.vn" target="_blank" class="footer-domain">Phong Đặng</a>
+        © 2026 <strong>Group Generator Pro</strong> • <span data-i18n="footerCopy">Một công cụ thuộc hệ sinh thái</span> <a href="https://phongdang.io.vn" target="_blank" rel="noopener noreferrer" class="footer-domain">Phong Đặng</a>
       </div>
-      <div class="footer-links">
-        <a href="https://phongdang.io.vn" target="_blank" class="footer-link" data-i18n="footerHome">🌐 phongdang.io.vn</a>
-        <a href="https://github.com/dqphong0302" target="_blank" class="footer-link" data-i18n="footerGitHub">💻 GitHub</a>
+      <div class="footer-links pd-footer__links">
+        <a href="https://phongdang.io.vn" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footerHome">🌐 phongdang.io.vn</a>
+        <a href="https://github.com/dqphong0302" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footerGitHub">💻 GitHub</a>
       </div>
     </div>
   </footer>
 
   <!-- External SheetJS for client-side Excel export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
+          integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Application Modules -->
   <script src="./js/i18n.js"></script>

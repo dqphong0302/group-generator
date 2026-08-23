@@ -5,12 +5,16 @@
 (function (window) {
   'use strict';
 
+  const MAX_MEMBERS = 500;
+  const MAX_NAME_LENGTH = 120;
+
   function parseNames(text) {
     if (!text) return [];
     return text
       .split('\n')
-      .map(name => name.trim())
-      .filter(name => name.length > 0);
+      .map(name => name.trim().slice(0, MAX_NAME_LENGTH))
+      .filter(name => name.length > 0)
+      .slice(0, MAX_MEMBERS);
   }
 
   function deduplicateNames(text) {

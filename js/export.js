@@ -155,7 +155,7 @@
     let csvContent = '\uFEFF'; // UTF-8 BOM for Excel compatibility
 
     // Header row
-    const headers = groups.map(g => `"${g.title.replace(/"/g, '""')} (${g.members.length})"`).join(',');
+    const headers = groups.map(g => `"${safeSpreadsheetText(g.title).replace(/"/g, '""')} (${g.members.length})"`).join(',');
     csvContent += headers + '\r\n';
 
     // Rows
@@ -166,7 +166,7 @@
         let val = m.name;
         if (m.role) val += ` (${m.role})`;
         if (m.isPinned) val += ' [Ghim]';
-        return `"${val.replace(/"/g, '""')}"`;
+        return `"${safeSpreadsheetText(val).replace(/"/g, '""')}"`;
       });
       csvContent += row.join(',') + '\r\n';
     }
@@ -177,6 +177,7 @@
 
   /**
    * Format groups to clean Plain Text / Markdown for clipboard
+   */
   function toFormattedText(groups) {
     if (!groups || groups.length === 0) return '';
 
@@ -244,6 +245,11 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&apos;');
+  }
+
+  function safeSpreadsheetText(value) {
+    const text = String(value || '');
+    return /^[\t\r ]*[=+\-@]/.test(text) ? `'${text}` : text;
   }
 
   function downloadBlob(content, mimeType, filename) {

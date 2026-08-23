@@ -109,17 +109,18 @@
       if (saved) {
         try {
           const data = JSON.parse(saved);
-          this.membersText = data.membersText || '';
-          this.mode = data.mode || 'by_groups';
-          this.groupCount = Number(data.groupCount) || 4;
-          this.groupSize = Number(data.groupSize) || 4;
+          this.membersText = typeof data.membersText === 'string' ? data.membersText.slice(0, 65535) : '';
+          this.mode = data.mode === 'by_size' ? 'by_size' : 'by_groups';
+          this.groupCount = Math.max(2, Math.min(50, Number(data.groupCount) || 4));
+          this.groupSize = Math.max(2, Math.min(50, Number(data.groupSize) || 4));
           this.namingScheme = 'numbers';
           this.autoRoles = Boolean(data.autoRoles);
           this.preservePinned = data.preservePinned !== false;
-          this.groups = Array.isArray(data.groups) ? data.groups : [];
-          this.unassigned = Array.isArray(data.unassigned) ? data.unassigned : [];
+          this.groups = sanitizeGroups(data.groups);
+          this.unassigned = sanitizeMembers(data.unassigned, 'unassigned');
         } catch (e) {
           console.warn('Could not load saved group state', e);
+          localStorage.removeItem(this.STORAGE_KEY);
         }
       }
       this.namingScheme = 'numbers';
@@ -140,9 +141,51 @@
         groups: this.groups,
         unassigned: this.unassigned
       };
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
+      try {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
+      } catch (error) {
+        console.warn('Could not save group state', error);
+      }
     }
   };
+
+  function safeId(value, fallback) {
+    const id = typeof value === 'string' ? value.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 80) : '';
+    return id || fallback;
+  }
+
+  function safeColor(value, fallback = '#6366f1') {
+    return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
+  }
+
+  function sanitizeMembers(value, prefix) {
+    if (!Array.isArray(value)) return [];
+    return value.slice(0, 500).map((member, index) => {
+      if (!member || typeof member !== 'object') return null;
+      const name = typeof member.name === 'string' ? member.name.trim().slice(0, 120) : '';
+      if (!name) return null;
+      return {
+        id: safeId(member.id, `${prefix}-member-${index}`),
+        name,
+        isPinned: Boolean(member.isPinned),
+        role: typeof member.role === 'string' ? member.role.slice(0, 80) : ''
+      };
+    }).filter(Boolean);
+  }
+
+  function sanitizeGroups(value) {
+    if (!Array.isArray(value)) return [];
+    return value.slice(0, 50).map((group, index) => {
+      if (!group || typeof group !== 'object') return null;
+      const id = safeId(group.id, `group-restored-${index}`);
+      return {
+        id,
+        title: typeof group.title === 'string' ? group.title.slice(0, 100) : `Nhóm ${index + 1}`,
+        color: safeColor(group.color),
+        members: sanitizeMembers(group.members, id)
+      };
+    }).filter(Boolean);
+  }
 
   // ==========================================================================
   // 4. Grouping & Member Operations
@@ -474,9 +517,9 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg>
           </span>
           <span class="member-avatar" style="background:${group.color}20; color:${group.color};">
-            ${m.name.charAt(0).toUpperCase()}
+            ${escapeHtml(m.name.charAt(0).toUpperCase())}
           </span>
-          <span class="member-name" title="${m.name}">${escapeHtml(m.name)}</span>
+          <span class="member-name" title="${escapeHtml(m.name)}">${escapeHtml(m.name)}</span>
           ${m.role ? `<span class="member-role-tag">${escapeHtml(m.role)}</span>` : ''}
           <div class="member-actions">
             <button type="button" class="btn-icon-mini ${m.isPinned ? 'pinned' : ''}" 

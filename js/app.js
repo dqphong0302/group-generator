@@ -39,14 +39,21 @@
   // 2. Theme Manager
   // ==========================================================================
   const ThemeManager = {
-    STORAGE_KEY: 'pd_group_theme',
+    // Khóa theme dùng chung PDUI (pd_theme); di trú từ khóa cũ "pd_group_theme".
+    STORAGE_KEY: 'pd_theme',
+    LEGACY_KEY: 'pd_group_theme',
 
     init() {
-      const savedTheme = localStorage.getItem(this.STORAGE_KEY);
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+      let savedTheme = localStorage.getItem(this.STORAGE_KEY);
+      if (savedTheme !== 'dark' && savedTheme !== 'light') {
+        const legacy = localStorage.getItem(this.LEGACY_KEY);
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        savedTheme = (legacy === 'dark' || legacy === 'light')
+          ? legacy
+          : (prefersDark ? 'dark' : 'light');
+      }
 
-      this.setTheme(initialTheme);
+      this.setTheme(savedTheme);
       this.bindToggle();
     },
 

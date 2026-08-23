@@ -208,33 +208,7 @@ body {
 /* --------------------------------------------------------------------------
    4. Toast Notifications
    -------------------------------------------------------------------------- */
-.toast {
-  position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.85rem 1.35rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-floating);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-main);
-  transform: translateY(120%) scale(0.95);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform var(--transition-smooth), opacity var(--transition-smooth);
-}
-
-.toast.show {
-  transform: translateY(0) scale(1);
-  opacity: 1;
-  pointer-events: auto;
-}
+/* PDUI.Toast (vendored pdui.css) handles toast styling and show/hide animation. */
 
 /* --------------------------------------------------------------------------
    5. Hero / Intro Banner

@@ -6,89 +6,25 @@
 (function (window, document) {
   'use strict';
 
-  // ==========================================================================
-  // 1. Toast Notification Helper
-  // ==========================================================================
-  const Toast = {
-    timer: null,
-    show(message, type = 'success', duration = 2500) {
-      const toastEl = document.getElementById('toast');
-      const iconEl = document.getElementById('toastIcon');
-      const msgEl = document.getElementById('toastMsg');
-      if (!toastEl) return;
-
-      const icons = {
-        success: '✅',
-        error: '❌',
-        warning: '⚠️',
-        info: 'ℹ️'
-      };
-
-      if (iconEl) iconEl.textContent = icons[type] || '🔔';
-      if (msgEl) msgEl.textContent = message;
-
-      toastEl.classList.add('show');
-      if (this.timer) clearTimeout(this.timer);
-      this.timer = setTimeout(() => {
-        toastEl.classList.remove('show');
-      }, duration);
-    }
-  };
-
-  // ==========================================================================
-  // 2. Theme Manager
-  // ==========================================================================
-  const ThemeManager = {
-    // Khóa theme dùng chung PDUI (pd_theme); di trú từ khóa cũ "pd_group_theme".
-    STORAGE_KEY: 'pd_theme',
-    LEGACY_KEY: 'pd_group_theme',
-
-    init() {
-      let savedTheme = localStorage.getItem(this.STORAGE_KEY);
-      if (savedTheme !== 'dark' && savedTheme !== 'light') {
-        const legacy = localStorage.getItem(this.LEGACY_KEY);
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        savedTheme = (legacy === 'dark' || legacy === 'light')
-          ? legacy
-          : (prefersDark ? 'dark' : 'light');
-      }
-
-      this.setTheme(savedTheme);
-      this.bindToggle();
-    },
-
-    setTheme(theme) {
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-      localStorage.setItem(this.STORAGE_KEY, theme);
-      this.updateButtonUI(theme);
-    },
-
-    toggle() {
-      const isDark = document.documentElement.classList.contains('dark');
-      this.setTheme(isDark ? 'light' : 'dark');
-      if (window.SoundEngine) SoundEngine.playClick();
-    },
-
-    updateButtonUI(theme) {
-      const themeIcon = document.getElementById('theme-icon');
+  // Theme & Toast routed via PDUI.Theme / PDUI.Toast (vendored pdui.js).
+  // App-specific hook: sync button label i18n when language changes.
+  const ThemeCompat = {
+    updateButtonUI() {
       const themeLabel = document.getElementById('theme-label');
-      const isDark = theme === 'dark';
-
-      if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+      const isDark = document.documentElement.classList.contains('dark');
       if (themeLabel && window.i18n) {
         themeLabel.textContent = isDark ? i18n.t('themeLight') : i18n.t('themeDark');
       }
     },
-
-    bindToggle() {
-      const toggleBtn = document.getElementById('theme-toggle');
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', () => this.toggle());
-      }
+    toggle() {
+      window.PDUI.Theme.toggle();
+      if (window.SoundEngine) SoundEngine.playClick();
+    },
+    init() {
+      // No data-pd-theme-toggle — manual bind for playClick sound on toggle.
+      const btn = document.getElementById('theme-toggle');
+      if (btn) btn.addEventListener('click', () => this.toggle());
+      document.addEventListener('pdui:themechange', () => this.updateButtonUI());
     }
   };
 
@@ -213,7 +149,7 @@
     const lang = window.i18n ? i18n.getLang() : 'vi';
 
     if (names.length < 2) {
-      Toast.show(i18n.t('toastEmptyInput'), 'warning');
+      PDUI.Toast.show(i18n.t('toastEmptyInput'), 'warning');
       return;
     }
 
@@ -238,7 +174,7 @@
       }
 
       renderGroups();
-      Toast.show(i18n.t('toastGenerated', { count: State.groups.length }), 'success');
+      PDUI.Toast.show(i18n.t('toastGenerated', { count: State.groups.length }), 'success');
     }
   }
 
@@ -269,7 +205,7 @@
 
     if (window.SoundEngine) SoundEngine.playShuffle();
     renderGroups();
-    Toast.show(i18n.t('toastReshuffled'), 'info');
+    PDUI.Toast.show(i18n.t('toastReshuffled'), 'info');
   }
 
   function distributeUnassigned() {
@@ -282,7 +218,7 @@
 
     if (window.SoundEngine) SoundEngine.playDrop();
     renderGroups();
-    Toast.show(i18n.t('toastReshuffled'), 'success');
+    PDUI.Toast.show(i18n.t('toastReshuffled'), 'success');
   }
 
   function togglePin(memberId) {
@@ -379,7 +315,7 @@
       State.save();
       if (window.SoundEngine) SoundEngine.playUnpin();
       renderGroups();
-      Toast.show(i18n.t('toastUnpinnedAll'), 'info');
+      PDUI.Toast.show(i18n.t('toastUnpinnedAll'), 'info');
     }
   }
 
@@ -390,7 +326,7 @@
     State.save();
     if (window.SoundEngine) SoundEngine.playPin();
     renderGroups();
-    Toast.show(i18n.t('toastRolesAssigned'), 'success');
+    PDUI.Toast.show(i18n.t('toastRolesAssigned'), 'success');
   }
 
   // ==========================================================================
@@ -821,7 +757,7 @@
         State.save();
         updateInputCounters();
         if (window.SoundEngine) SoundEngine.playClick();
-        Toast.show(i18n.t('btnFormatToast'), 'info');
+        PDUI.Toast.show(i18n.t('btnFormatToast'), 'info');
       });
     }
 
@@ -842,7 +778,7 @@
         State.save();
         updateInputCounters();
         if (window.SoundEngine) SoundEngine.playClick();
-        Toast.show(i18n.t('btnDedupToast'), 'success');
+        PDUI.Toast.show(i18n.t('btnDedupToast'), 'success');
       });
     }
 
@@ -853,7 +789,7 @@
         State.save();
         updateInputCounters();
         if (window.SoundEngine) SoundEngine.playClick();
-        Toast.show(i18n.t('btnFormatToast'), 'success');
+        PDUI.Toast.show(i18n.t('btnFormatToast'), 'success');
       });
     }
 
@@ -874,7 +810,7 @@
         if (window.SoundEngine) {
           const enabled = SoundEngine.toggle();
           btnSoundToggle.textContent = enabled ? '🔊' : '🔇';
-          Toast.show(enabled ? 'Đã bật âm thanh' : 'Đã tắt âm thanh', 'info');
+          PDUI.Toast.show(enabled ? 'Đã bật âm thanh' : 'Đã tắt âm thanh', 'info');
         }
       });
     }
@@ -884,7 +820,7 @@
       langToggle.addEventListener('click', () => {
         if (window.i18n) {
           i18n.toggle();
-          ThemeManager.updateButtonUI(localStorage.getItem('pd_theme') || 'dark');
+          ThemeCompat.updateButtonUI();
           updateModeUI();
           updateInputCounters();
           renderGroups();
@@ -896,9 +832,9 @@
     if (btnExportExcel) {
       btnExportExcel.addEventListener('click', () => {
         if (ExportManager.exportToExcel(State.groups)) {
-          Toast.show(i18n.t('toastExportExcel'), 'success');
+          PDUI.Toast.show(i18n.t('toastExportExcel'), 'success');
         } else {
-          Toast.show(i18n.t('toastEmptyInput'), 'warning');
+          PDUI.Toast.show(i18n.t('toastEmptyInput'), 'warning');
         }
       });
     }
@@ -906,9 +842,9 @@
     if (btnExportCsv) {
       btnExportCsv.addEventListener('click', () => {
         if (ExportManager.exportToCsv(State.groups)) {
-          Toast.show(i18n.t('toastExportCsv'), 'success');
+          PDUI.Toast.show(i18n.t('toastExportCsv'), 'success');
         } else {
-          Toast.show(i18n.t('toastEmptyInput'), 'warning');
+          PDUI.Toast.show(i18n.t('toastEmptyInput'), 'warning');
         }
       });
     }
@@ -916,8 +852,8 @@
     if (btnCopy) {
       btnCopy.addEventListener('click', async () => {
         const ok = await ExportManager.copyToClipboard(State.groups);
-        if (ok) Toast.show(i18n.t('toastCopied'), 'success');
-        else Toast.show(i18n.t('toastEmptyInput'), 'warning');
+        if (ok) PDUI.Toast.show(i18n.t('toastCopied'), 'success');
+        else PDUI.Toast.show(i18n.t('toastEmptyInput'), 'warning');
       });
     }
 
@@ -939,7 +875,7 @@
         if (window.PresentationMode) PresentationMode.toggle();
       } else if (e.key === 't' || e.key === 'T') {
         e.preventDefault();
-        ThemeManager.toggle();
+        ThemeCompat.toggle();
       } else if (e.key === 'l' || e.key === 'L') {
         e.preventDefault();
         if (window.i18n) {
@@ -980,12 +916,14 @@
   // 8. Bootstrap
   // ==========================================================================
   function init() {
-    ThemeManager.init();
+    // PDUI.Theme.init() runs via pdui.js; i18n sync below.
     if (window.i18n) i18n.init();
     if (window.SoundEngine) SoundEngine.init();
+    ThemeCompat.init();
 
     State.init();
     bindUI();
+    ThemeCompat.updateButtonUI(); // override PDUI default label with i18n text
     updateModeUI();
     updateInputCounters();
     renderGroups();

@@ -45,11 +45,8 @@
 <body data-pdui-profile="tool">
   <a class="pd-skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
 
-  <!-- Toast Notification Container -->
-  <div id="toast" class="toast" role="status" aria-live="polite">
-    <span id="toastIcon">✅</span>
-    <span id="toastMsg">Thông báo thành công!</span>
-  </div>
+  <!-- PDUI.Toast dynamically creates #pd-toast via pdui.js -->
+  <script src="./vendor/pdui/pdui.js"></script>
 
   <!-- Header / Topbar -->
   <header class="header pd-header">
@@ -82,8 +79,8 @@
           <span id="lang-label">VI</span>
         </button>
         <button id="theme-toggle" class="btn-theme" title="Chuyển chế độ Sáng / Tối" data-i18n-title="themeBtnTitle">
-          <span id="theme-icon">☀️</span>
-          <span id="theme-label" data-i18n="themeLight">Sáng</span>
+          <span id="theme-icon" data-pd-theme-icon>☀️</span>
+          <span id="theme-label" data-pd-theme-label data-i18n="themeLight">Sáng</span>
         </button>
       </div>
     </div>

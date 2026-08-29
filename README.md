@@ -74,7 +74,7 @@ Thiết kế chuẩn hóa theo **PhongDang UI Design System** (Vanilla HTML5 + C
 * **PhongDang UI Design System** — Hệ thống Design tokens, Glassmorphism, Dark/Light Mode.
 * **Web Audio API** — Bộ dao động sóng âm Oscillator & Gain Node thời gian thực.
 * **SheetJS (XLSX)** — Hỗ trợ xuất bảng tính Excel phía client (kèm bộ sinh XML Spreadsheet 2003 dự phòng offline).
-* **LocalStorage** — Tự động lưu danh sách lớp, cấu hình nhóm và trạng thái phân bổ.
+* **`localStorage`** — Tự động lưu danh sách lớp, cấu hình nhóm và trạng thái phân bổ.
 
 ---
 

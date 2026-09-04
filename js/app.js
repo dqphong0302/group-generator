@@ -941,7 +941,7 @@
     reshuffleRemaining,
     renderGroups,
     State,
-    Toast
+    Toast: window.PDUI?.Toast
   };
 
   document.addEventListener('DOMContentLoaded', init);

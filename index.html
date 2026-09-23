@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark">
+<html lang="vi">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-NGG3TMNVXV"></script>
@@ -25,7 +25,7 @@
       try {
         var t = localStorage.getItem('pd_theme');
         if (t !== 'light' && t !== 'dark') {
-          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          t = 'light';
         }
         document.documentElement.classList.toggle('dark', t === 'dark');
       } catch (e) {}
@@ -35,7 +35,7 @@
   <!-- Google Fonts CDN -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Main Design System Stylesheet -->
   <link rel="stylesheet" href="./vendor/pdui/pdui.css">
@@ -68,19 +68,18 @@
 
       <div class="header-actions pd-header__actions">
         <button id="btn-presentation-top" class="btn-theme btn-pres-nav" title="Chế độ trình chiếu máy chiếu (F)" data-i18n-title="fullscreenBtnTitle">
-          <span>📺</span>
+          <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5"/></svg></span>
           <span data-i18n="btnPresentation">Trình Chiếu</span>
         </button>
         <button id="sound-toggle" class="btn-theme btn-icon-only" title="Bật / Tắt âm thanh" data-i18n-title="soundBtnTitle">
-          <span>🔊</span>
+          <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6M19.4 18.4a9 9 0 0 0 0-12.7"/></svg></span>
         </button>
         <button id="lang-toggle" class="btn-theme" title="Chuyển sang Tiếng Anh (EN)" data-i18n-title="langBtnTitle">
-          <span>🌐</span>
+          <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg></span>
           <span id="lang-label">VI</span>
         </button>
         <button id="theme-toggle" class="btn-theme" title="Chuyển chế độ Sáng / Tối" data-i18n-title="themeBtnTitle">
-          <span id="theme-icon" data-pd-theme-icon>☀️</span>
-          <span id="theme-label" data-pd-theme-label data-i18n="themeLight">Sáng</span>
+          <span id="theme-icon" data-pd-theme-icon></span>
         </button>
       </div>
     </div>
@@ -100,7 +99,7 @@
           <div class="card">
             <div class="card-header">
               <span class="heading-md flex items-center gap-2">
-                <span>👥</span> <span data-i18n="panelInputTitle">Danh Sách Lớp</span>
+                <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> <span data-i18n="panelInputTitle">Danh Sách Lớp</span>
               </span>
               <span id="member-count-badge" class="badge badge-primary">0 thành viên</span>
             </div>
@@ -114,16 +113,16 @@
                 
                 <div class="textarea-actions">
                   <button id="btn-sample" type="button" class="btn-mini" title="Tải danh sách mẫu">
-                    <span>🎲</span><span data-i18n="btnSample">Mẫu</span>
+                    <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M16 8h.01M8 8h.01M8 16h.01M16 16h.01M12 12h.01"/></svg></span><span data-i18n="btnSample">Mẫu</span>
                   </button>
                   <button id="btn-dedup" type="button" class="btn-mini" title="Loại bỏ dòng trùng và khoảng trắng">
-                    <span>✂️</span><span data-i18n="btnDedup">Lọc trùng</span>
+                    <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></span><span data-i18n="btnDedup">Lọc trùng</span>
                   </button>
                   <button id="btn-format" type="button" class="btn-mini" title="Viết hoa chữ cái đầu">
-                    <span>🔤</span><span data-i18n="btnFormat">Chuẩn hóa</span>
+                    <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 4-8 4 8M4 13h6"/><circle cx="18" cy="12" r="3"/><path d="M21 9v6"/></svg></span><span data-i18n="btnFormat">Chuẩn hóa</span>
                   </button>
                   <button id="btn-clear" type="button" class="btn-mini" title="Xóa toàn bộ danh sách">
-                    <span>🧹</span><span data-i18n="btnClear">Xóa</span>
+                    <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7M5 11l9 9"/></svg></span><span data-i18n="btnClear">Xóa</span>
                   </button>
                 </div>
               </div>
@@ -132,10 +131,10 @@
               <div class="form-group mb-2">
                 <div class="type-pills">
                   <button type="button" class="type-pill active" data-mode="by_groups">
-                    <span>👥</span><span data-i18n="modeByGroups">Theo số nhóm</span>
+                    <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span data-i18n="modeByGroups">Theo số nhóm</span>
                   </button>
                   <button type="button" class="type-pill" data-mode="by_size">
-                    <span>👤</span><span data-i18n="modeBySize">Số người/nhóm</span>
+                    <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span data-i18n="modeBySize">Số người/nhóm</span>
                   </button>
                 </div>
               </div>
@@ -157,7 +156,7 @@
               <!-- Collapsible Advanced Options -->
               <details class="options-details">
                 <summary class="options-summary">
-                  <span>⚙️</span>
+                  <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>
                   <span data-i18n="optSectionTitle">Tùy chọn nâng cao</span>
                   <span class="summary-arrow">▾</span>
                 </summary>
@@ -189,26 +188,26 @@
 
               <div class="actions-grid">
                 <button id="btn-reshuffle" type="button" class="btn btn-secondary">
-                  <span>🎲</span><span data-i18n="btnReshuffle">Chia Lại</span>
+                  <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M16 8h.01M8 8h.01M8 16h.01M16 16h.01M12 12h.01"/></svg></span><span data-i18n="btnReshuffle">Chia Lại</span>
                 </button>
                 <button id="btn-reset" type="button" class="btn btn-secondary">
-                  <span>🔄</span><span data-i18n="btnReset">Làm Mới</span>
+                  <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span><span data-i18n="btnReset">Làm Mới</span>
                 </button>
               </div>
 
               <!-- Compact Export Toolbar -->
               <div class="export-bar">
                 <button id="btn-export-excel" type="button" class="btn-export-mini" title="Xuất file Excel (.xlsx)">
-                  <span>📊</span><span>Excel</span>
+                  <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span><span>Excel</span>
                 </button>
                 <button id="btn-export-csv" type="button" class="btn-export-mini" title="Xuất file CSV">
-                  <span>📄</span><span>CSV</span>
+                  <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><span>CSV</span>
                 </button>
                 <button id="btn-copy" type="button" class="btn-export-mini" title="Sao chép danh sách">
-                  <span>📋</span><span>Copy</span>
+                  <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></span><span>Copy</span>
                 </button>
                 <button id="btn-print" type="button" class="btn-export-mini" title="In danh sách">
-                  <span>🖨️</span><span>In</span>
+                  <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></span><span>In</span>
                 </button>
               </div>
 
@@ -227,7 +226,7 @@
             </div>
 
             <div class="search-input-wrap">
-              <span class="search-icon">🔍</span>
+              <span class="search-icon"><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
               <input id="search-member" type="text" class="search-input" 
                      placeholder="Tìm kiếm thành viên..." 
                      data-i18n-placeholder="searchPlaceholder" />
@@ -235,10 +234,10 @@
 
             <div class="board-actions">
               <button id="btn-assign-roles" type="button" class="btn btn-secondary btn-sm" title="Gán ngẫu nhiên Trưởng nhóm & Thư ký">
-                <span>👑</span><span data-i18n="btnAssignRoles">Gán vai trò</span>
+                <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.29L21.18 5.5a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.8a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.29zM5 21h14"/></svg></span><span data-i18n="btnAssignRoles">Gán vai trò</span>
               </button>
               <button id="btn-unpin-all" type="button" class="btn btn-secondary btn-sm" title="Bỏ ghim tất cả thành viên">
-                <span>🔓</span><span data-i18n="btnUnpinAll">Bỏ ghim hết</span>
+                <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></span><span data-i18n="btnUnpinAll">Bỏ ghim hết</span>
               </button>
             </div>
           </div>
@@ -247,14 +246,14 @@
           <div id="unassigned-section" class="unassigned-shelf" style="display:none;" data-group-id="unassigned">
             <div class="unassigned-shelf-header">
               <div class="flex items-center gap-2">
-                <span class="unassigned-badge-icon">⚠️</span>
+                <span class="unassigned-badge-icon"><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></svg></span>
                 <span class="unassigned-shelf-title">
                   <strong data-i18n="unassignedTitle">Chưa Xếp Chỗ</strong>: <span id="unassigned-count">0</span> <span data-i18n="memberCountBadge">thành viên</span>
                 </span>
               </div>
               <div class="flex items-center gap-2">
                 <button id="btn-distribute-unassigned" type="button" class="btn btn-primary btn-sm" title="Tự động xếp đều tất cả các bạn này vào các nhóm">
-                  <span>⚡</span><span data-i18n="btnDistributeUnassigned">Xếp đều vào nhóm</span>
+                  <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span><span data-i18n="btnDistributeUnassigned">Xếp đều vào nhóm</span>
                 </button>
               </div>
             </div>
@@ -296,10 +295,10 @@
       </div>
       <div class="flex gap-2">
         <button id="btn-pres-reshuffle" type="button" class="btn btn-primary">
-          <span>🎲</span><span data-i18n="presReshuffle">Chia lại (Space)</span>
+          <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M16 8h.01M8 8h.01M8 16h.01M16 16h.01M12 12h.01"/></svg></span><span data-i18n="presReshuffle">Chia lại (Space)</span>
         </button>
         <button id="btn-pres-exit" type="button" class="btn btn-secondary">
-          <span>✕</span><span data-i18n="presExit">Thoát (Esc)</span>
+          <span><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span data-i18n="presExit">Thoát (Esc)</span>
         </button>
       </div>
     </div>
@@ -308,13 +307,13 @@
 
   <!-- Footer -->
   <footer class="footer pd-footer">
+      <p class="pd-eco-line">Hệ sinh thái của ThS. Đặng Quốc Phong: <a href="https://phongdang.io.vn" target="_blank" rel="noopener noreferrer">phongdang.io.vn</a> · <a href="https://classtools.vn" target="_blank" rel="noopener noreferrer">classtools.vn</a></p>
     <div class="container footer-inner pd-container pd-footer__inner">
       <div class="footer-copy">
         © 2026 <strong>Group Generator Pro</strong> • <span data-i18n="footerCopy">Một công cụ thuộc hệ sinh thái</span> <a href="https://phongdang.io.vn" target="_blank" rel="noopener noreferrer" class="footer-domain">Phong Đặng</a>
       </div>
       <div class="footer-links pd-footer__links">
-        <a href="https://phongdang.io.vn" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footerHome">🌐 phongdang.io.vn</a>
-        <a href="https://github.com/dqphong0302" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footerGitHub">💻 GitHub</a>
+        <a href="https://github.com/dqphong0302" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footerGitHub">GitHub</a>
       </div>
     </div>
   </footer>

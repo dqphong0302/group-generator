@@ -19,10 +19,10 @@
       soundBtnTitle: 'Bật / Tắt âm thanh',
 
       // Hero
-      badgeQuick: '✨ Chia Nhóm Nhanh',
-      badgePin: '📌 Ghim Vị Trí',
-      badgeDnD: '🖐️ Kéo Thả Trực Quan',
-      badgeExport: '📊 Xuất Excel / CSV',
+      badgeQuick: 'Chia Nhóm Nhanh',
+      badgePin: 'Ghim Vị Trí',
+      badgeDnD: 'Kéo Thả Trực Quan',
+      badgeExport: 'Xuất Excel / CSV',
       heroTitle: 'Group Generator Pro',
       heroSub: 'Chia nhóm ngẫu nhiên, cân bằng số lượng, ghim thành viên và trình chiếu lớp học chuyên nghiệp.',
       btnTrySample: 'Dùng thử dữ liệu mẫu',
@@ -37,8 +37,8 @@
       // Sample presets
       sampleVnClass: '🇻🇳 Lớp học Việt Nam (24 bạn)',
       sampleEnClass: '🇬🇧 Lớp tiếng Anh (20 bạn)',
-      sampleAgileTeam: '💼 Nhóm dự án Agile (16 người)',
-      sampleNumbers: '🎲 Dãy số thứ tự (1 - 30)',
+      sampleAgileTeam: 'Nhóm dự án Agile (16 người)',
+      sampleNumbers: 'Dãy số thứ tự (1 - 30)',
 
       btnSample: 'Mẫu',
       btnClear: 'Xóa',
@@ -122,8 +122,8 @@
 
       // Footer
       footerCopy: 'Một công cụ thuộc hệ sinh thái',
-      footerHome: '🌐 phongdang.io.vn',
-      footerGitHub: '💻 GitHub',
+      footerHome: 'phongdang.io.vn',
+      footerGitHub: 'GitHub',
       footerDomain: 'Phong Đặng',
       footerRights: 'Bản quyền © 2026. Thiết kế chuẩn cho lớp học & giáo dục.'
     },
@@ -140,10 +140,10 @@
       soundBtnTitle: 'Toggle Sound Effects',
 
       // Hero
-      badgeQuick: '✨ Fast Grouping',
-      badgePin: '📌 Pin Members',
-      badgeDnD: '🖐️ Interactive Drag & Drop',
-      badgeExport: '📊 Export Excel / CSV',
+      badgeQuick: 'Fast Grouping',
+      badgePin: 'Pin Members',
+      badgeDnD: 'Interactive Drag & Drop',
+      badgeExport: 'Export Excel / CSV',
       heroTitle: 'Group Generator Pro',
       heroSub: 'Generate balanced random teams, pin key members, drag & drop easily and present live on classroom projectors.',
       btnTrySample: 'Load Sample Data',
@@ -158,8 +158,8 @@
       // Sample presets
       sampleVnClass: '🇻🇳 Vietnamese Classroom (24 students)',
       sampleEnClass: '🇬🇧 English Classroom (20 students)',
-      sampleAgileTeam: '💼 Agile Scrum Team (16 people)',
-      sampleNumbers: '🎲 Sequential Numbers (1 - 30)',
+      sampleAgileTeam: 'Agile Scrum Team (16 people)',
+      sampleNumbers: 'Sequential Numbers (1 - 30)',
 
       btnSample: 'Sample',
       btnClear: 'Clear',
@@ -243,8 +243,8 @@
 
       // Footer
       footerCopy: 'A tool in the ecosystem of',
-      footerHome: '🌐 phongdang.io.vn',
-      footerGitHub: '💻 GitHub',
+      footerHome: 'phongdang.io.vn',
+      footerGitHub: 'GitHub',
       footerDomain: 'Phong Đặng',
       footerRights: 'Copyright © 2026. Designed for classrooms & education.'
     }

@@ -473,7 +473,7 @@
             <button type="button" class="btn-icon-mini" 
                     data-action="move-next" data-member-id="${m.id}" data-group-id="${group.id}" 
                     title="${i18n.t('moveNextTooltip')}">
-              ➡️
+              <svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </button>
             <button type="button" class="btn-icon-mini" 
                     data-action="remove" data-member-id="${m.id}" data-group-id="${group.id}" 
@@ -492,7 +492,7 @@
               <input type="text" class="group-title-input" value="${escapeHtml(group.title)}" 
                      title="Bấm để đổi tên nhóm"
                      data-group-id="${group.id}" />
-              <span class="group-title-edit-hint" title="Bấm để đổi tên">✏️</span>
+              <span class="group-title-edit-hint" title="Bấm để đổi tên"><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/></svg></span>
             </div>
             <span class="group-badge-count" style="background:${group.color}20; color:${group.color}; border-color:${group.color}40;">
               ${group.members.length}
@@ -809,7 +809,7 @@
       btnSoundToggle.addEventListener('click', () => {
         if (window.SoundEngine) {
           const enabled = SoundEngine.toggle();
-          btnSoundToggle.textContent = enabled ? '🔊' : '🔇';
+          btnSoundToggle.innerHTML = enabled ? '<svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6M19.4 18.4a9 9 0 0 0 0-12.7"/></svg>' : '<svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
           PDUI.Toast.show(enabled ? 'Đã bật âm thanh' : 'Đã tắt âm thanh', 'info');
         }
       });

@@ -1,8 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "groupgenerator",
+  "name": "group-generator",
   "compatibility_date": "2026-08-01",
   "assets": {
-    "directory": "./"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api",
+      "/api/*"
+    ]
+  },
+  "main": "worker/index.mjs",
+  "build": {
+    "command": "pnpm build"
   }
 }

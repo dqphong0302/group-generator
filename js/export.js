@@ -10,54 +10,78 @@
 (function (window) {
   'use strict';
 
+  // SheetJS chỉ tải ở lần xuất Excel đầu tiên (951 KB), không nằm trên đường tải trang.
+  const SHEETJS_URL = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+  let sheetJsPromise = null;
+  function loadSheetJs() {
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    sheetJsPromise ??= new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = SHEETJS_URL;
+      s.integrity = 'sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT';
+      s.crossOrigin = 'anonymous';
+      s.referrerPolicy = 'no-referrer';
+      s.onload = () => resolve(window.XLSX);
+      s.onerror = () => { sheetJsPromise = null; reject(new Error('SHEETJS_LOAD_FAILED')); };
+      document.head.appendChild(s);
+    });
+    return sheetJsPromise;
+  }
+
   /**
    * Export to Excel (.xlsx)
    * @param {Array} groups Array of group objects: [{ id, title, members: [{ id, name, isPinned, role }] }]
    * @param {String} filename Base file name
    */
-  function exportToExcel(groups, filename = 'DanhSachChiaNhom') {
+  async function exportToExcel(groups, filename = 'DanhSachChiaNhom') {
     if (!groups || groups.length === 0) return false;
 
     const dateStr = new Date().toISOString().slice(0, 10);
     const fullFilename = `${filename}_${dateStr}.xlsx`;
 
-    // 1. If SheetJS (XLSX) is available on window
-    if (typeof window.XLSX !== 'undefined') {
-      try {
-        const maxRows = Math.max(...groups.map(g => g.members.length), 0);
-        const data = [];
+    // 1. Nếu SheetJS tải được thì xuất .xlsx chuẩn
+    try {
+      await loadSheetJs();
+      if (typeof window.XLSX !== 'undefined') {
+        try {
+          const maxRows = Math.max(...groups.map(g => g.members.length), 0);
+          const data = [];
 
-        // Build header row with group names
-        for (let i = 0; i < maxRows; i++) {
-          const row = {};
-          groups.forEach((group) => {
-            const member = group.members[i];
-            let cellValue = '';
-            if (member) {
-              cellValue = member.name;
-              if (member.role) cellValue += ` (${member.role})`;
-              if (member.isPinned) cellValue += ' 🔒';
-            }
-            row[group.title] = cellValue;
-          });
-          data.push(row);
+          // Build header row with group names
+          for (let i = 0; i < maxRows; i++) {
+            const row = {};
+            groups.forEach((group) => {
+              const member = group.members[i];
+              let cellValue = '';
+              if (member) {
+                cellValue = member.name;
+                if (member.role) cellValue += ` (${member.role})`;
+                if (member.isPinned) cellValue += ' 🔒';
+              }
+              row[group.title] = cellValue;
+            });
+            data.push(row);
+          }
+
+          const ws = window.XLSX.utils.json_to_sheet(data);
+
+          // Auto-fit column widths
+          const colWidths = groups.map(g => ({
+            wch: Math.max(g.title.length, ...g.members.map(m => m.name.length + (m.role ? m.role.length + 5 : 0)), 15) + 3
+          }));
+          ws['!cols'] = colWidths;
+
+          const wb = window.XLSX.utils.book_new();
+          window.XLSX.utils.book_append_sheet(wb, ws, 'Danh Sách Nhóm');
+          window.XLSX.writeFile(wb, fullFilename);
+          return true;
+        } catch (err) {
+          console.warn('SheetJS export failed, falling back to XML Spreadsheet', err);
         }
-
-        const ws = window.XLSX.utils.json_to_sheet(data);
-        
-        // Auto-fit column widths
-        const colWidths = groups.map(g => ({
-          wch: Math.max(g.title.length, ...g.members.map(m => m.name.length + (m.role ? m.role.length + 5 : 0)), 15) + 3
-        }));
-        ws['!cols'] = colWidths;
-
-        const wb = window.XLSX.utils.book_new();
-        window.XLSX.utils.book_append_sheet(wb, ws, 'Danh Sách Nhóm');
-        window.XLSX.writeFile(wb, fullFilename);
-        return true;
-      } catch (err) {
-        console.warn('SheetJS export failed, falling back to XML Spreadsheet', err);
       }
+    } catch (err) {
+      // Tải SheetJS thất bại (offline / CDN bị chặn) → dùng bản XML bên dưới
+      console.warn('SheetJS unavailable, falling back to XML Spreadsheet', err);
     }
 
     // 2. Fallback: XML Spreadsheet 2003 (.xml/.xls)

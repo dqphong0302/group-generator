@@ -830,8 +830,8 @@
 
     // Exports
     if (btnExportExcel) {
-      btnExportExcel.addEventListener('click', () => {
-        if (ExportManager.exportToExcel(State.groups)) {
+      btnExportExcel.addEventListener('click', async () => {
+        if (await ExportManager.exportToExcel(State.groups)) {
           PDUI.Toast.show(i18n.t('toastExportExcel'), 'success');
         } else {
           PDUI.Toast.show(i18n.t('toastEmptyInput'), 'warning');

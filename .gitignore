@@ -6,3 +6,11 @@ Thumbs.db
 .vscode/
 .idea/
 .wrangler/
+
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+pnpm-debug.log*

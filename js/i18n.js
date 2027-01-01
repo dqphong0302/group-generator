@@ -125,7 +125,7 @@
       footerHome: 'phongdang.io.vn',
       footerGitHub: 'GitHub',
       footerDomain: 'Phong Đặng',
-      footerRights: 'Bản quyền © 2026. Thiết kế chuẩn cho lớp học & giáo dục.'
+      footerRights: 'Bản quyền © 2027. Thiết kế chuẩn cho lớp học & giáo dục.'
     },
 
     en: {
@@ -246,7 +246,7 @@
       footerHome: 'phongdang.io.vn',
       footerGitHub: 'GitHub',
       footerDomain: 'Phong Đặng',
-      footerRights: 'Copyright © 2026. Designed for classrooms & education.'
+      footerRights: 'Copyright © 2027. Designed for classrooms & education.'
     }
   };
 
